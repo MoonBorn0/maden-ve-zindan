@@ -4,8 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Maden ve Zindan</title>
-    <script type="module" crossorigin src="./assets/index-D6A4kE7A.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CAj8NmcC.css">
+    <script type="module" crossorigin src="./assets/index-gVB73qQH.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Dt5W_WR4.css">
   </head>
   <body>
     <div class="app">
@@ -42,6 +42,8 @@
         <div class="map-area" id="map-area" hidden>
           <canvas id="map-canvas" aria-label="Dünya haritası"></canvas>
         </div>
+        <div id="map-news" class="map-news" hidden></div>
+        <button type="button" id="siege-banner" class="siege-banner" hidden></button>
         <button type="button" id="raid-banner" class="raid-banner" hidden></button>
         <div id="raid-reward" class="raid-reward" hidden aria-live="polite"></div>
         <div id="tip-bar" class="tip-bar" hidden><span id="tip-text" aria-live="polite"></span><button type="button" id="tip-close" class="tip-close" aria-label="İpuçlarını kapat">×</button></div>
@@ -90,6 +92,7 @@
               <span id="quest-btn-text" class="quest-btn-text"></span>
               <span class="quest-btn-bar" aria-hidden="true"><span id="quest-btn-fill" class="quest-btn-fill"></span></span>
             </button>
+            <div id="reclaim-strip" class="reclaim-strip" hidden></div>
             <button type="button" id="maden-amount-btn" class="amount-btn" aria-label="Alım miktarı">×1</button>
           </div>
         </div>
@@ -153,7 +156,10 @@
             <p id="map-place-rule" class="map-place-note" hidden></p>
             <p id="map-place-bonus" class="map-place-note map-place-bonus" hidden></p>
           </div>
-          <button type="button" id="map-action-btn" class="action-btn map-action-btn" disabled>Buradasın</button>
+          <div class="map-actions">
+            <button type="button" id="map-action-btn" class="action-btn map-action-btn" disabled>Buradasın</button>
+            <button type="button" id="map-defense-btn" class="action-btn map-action-btn" hidden>Savunma</button>
+          </div>
         </div>
       </section>
       <nav class="tab-bar" aria-label="Ana sekmeler">
@@ -168,6 +174,7 @@
         <h2 id="summary-title" class="dialog-title">Hoş geldin!</h2>
         <p id="summary-away" class="summary-away"></p>
         <p id="summary-gold" class="summary-gold"></p>
+        <ul id="summary-news" class="summary-news" hidden></ul>
         <p id="summary-runes" class="summary-runes" hidden></p>
         <p id="summary-cap" class="summary-cap" hidden>Cüceler en çok 8 saat çalışır.</p>
         <ul id="summary-stopped" class="summary-stopped" hidden></ul>
@@ -218,6 +225,26 @@
         <div class="dialog-actions">
           <button type="button" id="travel-no" class="dialog-btn dialog-btn-secondary">Vazgeç</button>
           <button type="button" id="travel-yes" class="dialog-btn dialog-btn-primary">Yola çık</button>
+        </div>
+      </div>
+    </dialog>
+    <dialog id="reclaim-dialog" class="game-dialog" aria-labelledby="reclaim-title">
+      <div class="dialog-body">
+        <h2 id="reclaim-title" class="dialog-title">Geri al</h2>
+        <p class="dialog-text">Bu yeri 5 katlık kısa bir madenle geri alırsın. Asıl madenin bekler, silinmez.</p>
+        <div class="dialog-actions">
+          <button type="button" id="reclaim-no" class="dialog-btn dialog-btn-secondary">Vazgeç</button>
+          <button type="button" id="reclaim-yes" class="dialog-btn dialog-btn-primary">Geri al</button>
+        </div>
+      </div>
+    </dialog>
+    <dialog id="leave-reclaim-dialog" class="game-dialog" aria-labelledby="leave-reclaim-title">
+      <div class="dialog-body">
+        <h2 id="leave-reclaim-title" class="dialog-title">Asıl madene dön?</h2>
+        <p class="dialog-text">Geri alma yarım kalır, yeri sonra yeniden deneyebilirsin.</p>
+        <div class="dialog-actions">
+          <button type="button" id="leave-reclaim-no" class="dialog-btn dialog-btn-secondary">Vazgeç</button>
+          <button type="button" id="leave-reclaim-yes" class="dialog-btn dialog-btn-primary">Dön</button>
         </div>
       </div>
     </dialog>
