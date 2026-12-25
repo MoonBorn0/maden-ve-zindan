@@ -4,8 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Maden ve Zindan</title>
-    <script type="module" crossorigin src="./assets/index-CJcTo6WW.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-d-cMvTXR.css">
+    <script type="module" crossorigin src="./assets/index-Dz7Mt7SG.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Dqcp9Fbg.css">
   </head>
   <body>
     <div class="app">
@@ -81,6 +81,13 @@
           <div class="panel-row-3">
             <button type="button" id="buy-dwarf-btn" class="action-btn">Cüce al · 10</button>
             <button type="button" id="open-floor-btn" class="action-btn">Kat 2 aç · 60</button>
+          </div>
+          <div class="panel-row-4">
+            <button type="button" id="quest-btn" class="quest-btn">
+              <span id="quest-btn-text" class="quest-btn-text"></span>
+              <span class="quest-btn-bar" aria-hidden="true"><span id="quest-btn-fill" class="quest-btn-fill"></span></span>
+            </button>
+            <button type="button" id="maden-amount-btn" class="amount-btn" aria-label="Alım miktarı">×1</button>
           </div>
         </div>
         <div id="panel-upgrades" class="panel-view upgrade-panel is-hidden" aria-hidden="true" inert></div>
@@ -183,6 +190,15 @@
         <div class="dialog-actions">
           <button type="button" id="new-run-no" class="dialog-btn dialog-btn-secondary">Vazgeç</button>
           <button type="button" id="new-run-yes" class="dialog-btn dialog-btn-primary">Baştan başla</button>
+        </div>
+      </div>
+    </dialog>
+    <dialog id="quest-dialog" class="game-dialog" aria-labelledby="quest-title">
+      <div class="dialog-body">
+        <h2 id="quest-title" class="dialog-title">Görevler</h2>
+        <div id="quest-list" class="quest-list"></div>
+        <div class="dialog-actions">
+          <button type="button" id="quest-close-btn" class="dialog-btn dialog-btn-secondary">Kapat</button>
         </div>
       </div>
     </dialog>
