@@ -4,8 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Maden ve Zindan</title>
-    <script type="module" crossorigin src="./assets/index-BfYm6xJK.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BAKuNMSk.css">
+    <script type="module" crossorigin src="./assets/index-Do9LP-VT.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CAj8NmcC.css">
   </head>
   <body>
     <div class="app">
@@ -38,6 +38,9 @@
       <main class="mine-wrap">
         <div class="mine-area" id="mine-area">
           <canvas id="mine-canvas" aria-label="Maden kesiti"></canvas>
+        </div>
+        <div class="map-area" id="map-area" hidden>
+          <canvas id="map-canvas" aria-label="Dünya haritası"></canvas>
         </div>
         <button type="button" id="raid-banner" class="raid-banner" hidden></button>
         <div id="raid-reward" class="raid-reward" hidden aria-live="polite"></div>
@@ -140,11 +143,24 @@
             </button>
           </div>
         </div>
+        <div id="panel-map" class="panel-view map-panel is-hidden" aria-hidden="true" inert>
+          <div class="map-head">
+            <h2 id="map-place-name" class="map-place-name">Cüce Yurdu</h2>
+            <span id="map-place-tag" class="map-place-tag">Buradasın</span>
+          </div>
+          <p id="map-place-meta" class="map-place-meta"></p>
+          <div class="map-place-notes">
+            <p id="map-place-rule" class="map-place-note" hidden></p>
+            <p id="map-place-bonus" class="map-place-note map-place-bonus" hidden></p>
+          </div>
+          <button type="button" id="map-action-btn" class="action-btn map-action-btn" disabled>Buradasın</button>
+        </div>
       </section>
       <nav class="tab-bar" aria-label="Ana sekmeler">
         <button type="button" id="tab-maden" class="tab-btn" aria-current="page">Maden</button>
         <button type="button" id="tab-guclen" class="tab-btn">Güçlen</button>
         <button type="button" id="tab-run" class="tab-btn">Rün</button>
+        <button type="button" id="tab-harita" class="tab-btn">Harita</button>
       </nav>
     </div>
     <dialog id="summary-dialog" class="game-dialog" aria-labelledby="summary-title">
@@ -156,6 +172,7 @@
         <p id="summary-cap" class="summary-cap" hidden>Cüceler en çok 8 saat çalışır.</p>
         <ul id="summary-stopped" class="summary-stopped" hidden></ul>
         <div class="dialog-actions">
+          <button type="button" id="summary-secondary-btn" class="dialog-btn dialog-btn-secondary" hidden>Devam</button>
           <button type="button" id="summary-close-btn" class="dialog-btn dialog-btn-primary">Devam</button>
         </div>
       </div>
@@ -190,6 +207,17 @@
         <div class="dialog-actions">
           <button type="button" id="new-run-no" class="dialog-btn dialog-btn-secondary">Vazgeç</button>
           <button type="button" id="new-run-yes" class="dialog-btn dialog-btn-primary">Baştan başla</button>
+        </div>
+      </div>
+    </dialog>
+    <dialog id="travel-dialog" class="game-dialog" aria-labelledby="travel-title">
+      <div class="dialog-body">
+        <h2 id="travel-title" class="dialog-title">Yola çık</h2>
+        <p class="dialog-text">Altın, cüceler, katlar ve yükseltmeler sıfırlanır. Köyün, rünlerin ve kalıcı güçlerin seninle gelir.</p>
+        <p id="travel-warn" class="dialog-warn" hidden>Şu anki madenin henüz kurtulmadı, ilerlemen silinir.</p>
+        <div class="dialog-actions">
+          <button type="button" id="travel-no" class="dialog-btn dialog-btn-secondary">Vazgeç</button>
+          <button type="button" id="travel-yes" class="dialog-btn dialog-btn-primary">Yola çık</button>
         </div>
       </div>
     </dialog>
