@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Maden ve Zindan</title>
+    <script type="module" crossorigin src="./assets/index-BFX4JVu7.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Bz3RheIY.css">
+  </head>
+  <body>
+    <div class="app">
+      <header class="top-bar">
+        <div class="top-bar-main">
+          <div class="gold-left">
+            <img id="coin-icon" class="coin-icon" width="16" height="16" alt="" />
+            <span id="gold-amount" class="gold-amount">0</span>
+          </div>
+          <span id="gold-rate" class="gold-rate">+0/sn</span>
+          <button type="button" id="settings-btn" class="gear-btn" aria-label="Ayarlar">
+            <svg class="gear-icon" viewBox="0 0 16 16" width="22" height="22" aria-hidden="true" shape-rendering="crispEdges">
+              <rect x="6" y="1" width="4" height="2" fill="currentColor" />
+              <rect x="6" y="13" width="4" height="2" fill="currentColor" />
+              <rect x="1" y="6" width="2" height="4" fill="currentColor" />
+              <rect x="13" y="6" width="2" height="4" fill="currentColor" />
+              <rect x="2" y="2" width="2" height="2" fill="currentColor" />
+              <rect x="12" y="2" width="2" height="2" fill="currentColor" />
+              <rect x="2" y="12" width="2" height="2" fill="currentColor" />
+              <rect x="12" y="12" width="2" height="2" fill="currentColor" />
+              <rect x="4" y="3" width="8" height="3" fill="currentColor" />
+              <rect x="4" y="10" width="8" height="3" fill="currentColor" />
+              <rect x="3" y="4" width="3" height="8" fill="currentColor" />
+              <rect x="10" y="4" width="3" height="8" fill="currentColor" />
+            </svg>
+          </button>
+        </div>
+        <div id="save-error" class="save-error" hidden>Kayıt yapılamıyor</div>
+      </header>
+      <main class="mine-wrap">
+        <div class="mine-area" id="mine-area">
+          <canvas id="mine-canvas" aria-label="Maden kesiti"></canvas>
+        </div>
+        <button type="button" id="raid-banner" class="raid-banner" hidden></button>
+        <div id="raid-reward" class="raid-reward" hidden aria-live="polite"></div>
+        <div id="tip-bar" class="tip-bar" hidden><span id="tip-text" aria-live="polite"></span><button type="button" id="tip-close" class="tip-close" aria-label="İpuçlarını kapat">×</button></div>
+      </main>
+      <section id="control-panel" class="control-panel" aria-label="Kat yönetimi">
+        <div id="panel-maden" class="panel-view">
+          <div class="panel-row-1">
+            <div class="floor-head">
+              <h2 id="floor-title" class="floor-title">Kat 1</h2>
+              <span id="idle-badge" class="idle-badge">Boşta: 0</span>
+            </div>
+            <span id="floor-status" class="floor-status">+0/sn</span>
+          </div>
+          <div class="panel-row-2">
+            <div class="role-col">
+              <span class="role-label">Kazıcı</span>
+              <div class="role-controls">
+                <button type="button" id="kazici-dec" class="step-btn" aria-label="Kazıcı çıkar">−</button>
+                <span id="kazici-count" class="role-count">1</span>
+                <button type="button" id="kazici-inc" class="step-btn" aria-label="Kazıcı ekle">+</button>
+              </div>
+            </div>
+            <div class="role-col">
+              <span class="role-label">Vagoncu</span>
+              <div class="role-controls">
+                <button type="button" id="vagoncu-dec" class="step-btn" aria-label="Vagoncu çıkar">−</button>
+                <span id="vagoncu-count" class="role-count">0</span>
+                <button type="button" id="vagoncu-inc" class="step-btn" aria-label="Vagoncu ekle">+</button>
+              </div>
+            </div>
+            <div class="role-col">
+              <span class="role-label">Asker</span>
+              <div class="role-controls">
+                <button type="button" id="asker-dec" class="step-btn" aria-label="Asker çıkar">−</button>
+                <span id="asker-count" class="role-count">0</span>
+                <button type="button" id="asker-inc" class="step-btn" aria-label="Asker ekle">+</button>
+              </div>
+            </div>
+          </div>
+          <div class="panel-row-3">
+            <button type="button" id="buy-dwarf-btn" class="action-btn">Cüce al · 10</button>
+            <button type="button" id="open-floor-btn" class="action-btn">Kat 2 aç · 60</button>
+          </div>
+        </div>
+        <div id="panel-upgrades" class="panel-view upgrade-panel is-hidden" aria-hidden="true" inert></div>
+        <div id="panel-runes" class="panel-view rune-panel is-hidden" aria-hidden="true" inert>
+          <div class="rune-head">
+            <span id="rune-count" class="rune-count">Rün: 0</span>
+            <span id="rune-hint" class="rune-hint">Yurdu kurtarınca rün kazanırsın.</span>
+            <button type="button" id="new-run-btn" class="new-run-btn" hidden>Baştan oyna</button>
+          </div>
+          <div class="rune-grid">
+            <button type="button" id="power-damar" class="rune-card">
+              <span class="rune-card-head">
+                <span class="rune-name">Altın damarı</span>
+                <span class="rune-level">Sv. 0</span>
+              </span>
+              <span class="rune-card-foot">
+                <span class="rune-effect">Altın kazancı +%25</span>
+                <span class="rune-cost">1 rün</span>
+              </span>
+            </button>
+            <button type="button" id="power-ordu" class="rune-card">
+              <span class="rune-card-head">
+                <span class="rune-name">Hazır ordu</span>
+                <span class="rune-level">Sv. 0</span>
+              </span>
+              <span class="rune-card-foot">
+                <span class="rune-effect">+1 cüce, asker gücü +%10</span>
+                <span class="rune-cost">1 rün</span>
+              </span>
+            </button>
+            <button type="button" id="power-ekip" class="rune-card">
+              <span class="rune-card-head">
+                <span class="rune-name">Kalabalık ekip</span>
+                <span class="rune-level">Sv. 0</span>
+              </span>
+              <span class="rune-card-foot">
+                <span class="rune-effect">+1 cüce, hız +%10</span>
+                <span class="rune-cost">1 rün</span>
+              </span>
+            </button>
+            <button type="button" id="power-vardiya" class="rune-card">
+              <span class="rune-card-head">
+                <span class="rune-name">Uzun vardiya</span>
+                <span class="rune-level">Sv. 0</span>
+              </span>
+              <span class="rune-card-foot">
+                <span class="rune-effect">Çevrimdışı +1 saat</span>
+                <span class="rune-cost">1 rün</span>
+              </span>
+            </button>
+          </div>
+        </div>
+      </section>
+      <nav class="tab-bar" aria-label="Ana sekmeler">
+        <button type="button" id="tab-maden" class="tab-btn" aria-current="page">Maden</button>
+        <button type="button" id="tab-guclen" class="tab-btn">Güçlen</button>
+        <button type="button" id="tab-run" class="tab-btn">Rün</button>
+      </nav>
+    </div>
+    <dialog id="summary-dialog" class="game-dialog" aria-labelledby="summary-title">
+      <div class="dialog-body">
+        <h2 id="summary-title" class="dialog-title">Hoş geldin!</h2>
+        <p id="summary-away" class="summary-away"></p>
+        <p id="summary-gold" class="summary-gold"></p>
+        <p id="summary-runes" class="summary-runes" hidden></p>
+        <p id="summary-cap" class="summary-cap" hidden>Cüceler en çok 8 saat çalışır.</p>
+        <ul id="summary-stopped" class="summary-stopped" hidden></ul>
+        <div class="dialog-actions">
+          <button type="button" id="summary-close-btn" class="dialog-btn dialog-btn-primary">Devam</button>
+        </div>
+      </div>
+    </dialog>
+    <dialog id="save-dialog" class="game-dialog" aria-labelledby="save-title">
+      <div class="dialog-body">
+        <h2 id="save-title" class="dialog-title">Ayarlar</h2>
+        <div class="settings-toggles">
+          <button type="button" id="sound-toggle" class="dialog-btn dialog-btn-secondary" aria-pressed="true">Ses: açık</button>
+          <button type="button" id="tips-toggle" class="dialog-btn dialog-btn-secondary" aria-pressed="true">İpuçları: açık</button>
+        </div>
+        <h3 class="dialog-section-title">Kayıt</h3>
+        <p class="dialog-text">Oyun kendiliğinden kaydedilir. Kodu başka bir cihazda ya da adreste devam etmek için kullan.</p>
+        <div class="dialog-section">
+          <textarea id="export-code" class="code-box" rows="3" readonly aria-label="Kayıt kodu"></textarea>
+          <button type="button" id="copy-code-btn" class="dialog-btn dialog-btn-primary">Kodu kopyala</button>
+        </div>
+        <div class="dialog-section">
+          <textarea id="import-code" class="code-box" rows="3" placeholder="Kodu buraya yapıştır" aria-label="Yüklenecek kayıt kodu"></textarea>
+          <p id="import-feedback" class="import-feedback" hidden></p>
+          <button type="button" id="import-code-btn" class="dialog-btn dialog-btn-primary">Kodu yükle</button>
+        </div>
+        <div class="dialog-actions">
+          <button type="button" id="save-close-btn" class="dialog-btn dialog-btn-secondary">Kapat</button>
+        </div>
+      </div>
+    </dialog>
+    <dialog id="new-run-dialog" class="game-dialog" aria-labelledby="new-run-title">
+      <div class="dialog-body">
+        <h2 id="new-run-title" class="dialog-title">Yurdu baştan oyna?</h2>
+        <p class="dialog-text">Altın, cüceler, katlar ve yükseltmeler sıfırlanır. Rünlerin ve kalıcı güçlerin sende kalır.</p>
+        <div class="dialog-actions">
+          <button type="button" id="new-run-no" class="dialog-btn dialog-btn-secondary">Vazgeç</button>
+          <button type="button" id="new-run-yes" class="dialog-btn dialog-btn-primary">Baştan başla</button>
+        </div>
+      </div>
+    </dialog>
+  </body>
+</html>
