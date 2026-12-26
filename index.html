@@ -3,9 +3,17 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#1a1c2c" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Maden" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" type="image/png" href="./favicon.png" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
     <title>Maden ve Zindan</title>
-    <script type="module" crossorigin src="./assets/index-gVB73qQH.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-Dt5W_WR4.css">
+    <script type="module" crossorigin src="./assets/index-qyH_AUSL.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-zXdLGRqB.css">
   </head>
   <body>
     <div class="app">
@@ -44,8 +52,10 @@
         </div>
         <div id="map-news" class="map-news" hidden></div>
         <button type="button" id="siege-banner" class="siege-banner" hidden></button>
+        <button type="button" id="event-banner" class="event-banner" hidden></button>
         <button type="button" id="raid-banner" class="raid-banner" hidden></button>
         <div id="raid-reward" class="raid-reward" hidden aria-live="polite"></div>
+        <button type="button" id="strike-btn" class="strike-btn" hidden>Vuruş!</button>
         <div id="tip-bar" class="tip-bar" hidden><span id="tip-text" aria-live="polite"></span><button type="button" id="tip-close" class="tip-close" aria-label="İpuçlarını kapat">×</button></div>
       </main>
       <section id="control-panel" class="control-panel" aria-label="Kat yönetimi">
@@ -93,6 +103,9 @@
               <span class="quest-btn-bar" aria-hidden="true"><span id="quest-btn-fill" class="quest-btn-fill"></span></span>
             </button>
             <div id="reclaim-strip" class="reclaim-strip" hidden></div>
+            <button type="button" id="army-btn" class="army-btn" aria-label="Ordu">
+              <img id="army-icon" class="army-icon" width="24" height="24" alt="" />
+            </button>
             <button type="button" id="maden-amount-btn" class="amount-btn" aria-label="Alım miktarı">×1</button>
           </div>
         </div>
@@ -189,7 +202,9 @@
         <h2 id="save-title" class="dialog-title">Ayarlar</h2>
         <div class="settings-toggles">
           <button type="button" id="sound-toggle" class="dialog-btn dialog-btn-secondary" aria-pressed="true">Ses: açık</button>
+          <button type="button" id="music-toggle" class="dialog-btn dialog-btn-secondary" aria-pressed="true">Müzik: açık</button>
           <button type="button" id="tips-toggle" class="dialog-btn dialog-btn-secondary" aria-pressed="true">İpuçları: açık</button>
+          <button type="button" id="stats-btn" class="dialog-btn dialog-btn-secondary">İstatistikler</button>
         </div>
         <h3 class="dialog-section-title">Kayıt</h3>
         <p class="dialog-text">Oyun kendiliğinden kaydedilir. Kodu başka bir cihazda ya da adreste devam etmek için kullan.</p>
@@ -202,6 +217,7 @@
           <p id="import-feedback" class="import-feedback" hidden></p>
           <button type="button" id="import-code-btn" class="dialog-btn dialog-btn-primary">Kodu yükle</button>
         </div>
+        <p class="dialog-text pwa-hint">Ana ekrana ekle: tarayıcının paylaş ya da menü düğmesinden. İnternetsiz de açılır.</p>
         <div class="dialog-actions">
           <button type="button" id="save-close-btn" class="dialog-btn dialog-btn-secondary">Kapat</button>
         </div>
@@ -254,6 +270,72 @@
         <div id="quest-list" class="quest-list"></div>
         <div class="dialog-actions">
           <button type="button" id="quest-close-btn" class="dialog-btn dialog-btn-secondary">Kapat</button>
+        </div>
+      </div>
+    </dialog>
+    <dialog id="army-dialog" class="game-dialog" aria-labelledby="army-title">
+      <div class="dialog-body">
+        <h2 id="army-title" class="dialog-title">Ordu</h2>
+        <div class="arm-group" role="group" aria-label="Silah türü">
+          <button type="button" id="arm-balta" class="arm-seg-btn" aria-pressed="true">Balta</button>
+          <button type="button" id="arm-yay" class="arm-seg-btn" aria-pressed="false">Yay</button>
+          <button type="button" id="arm-kalkan" class="arm-seg-btn" aria-pressed="false">Kalkan</button>
+        </div>
+        <p id="army-enemy-info" class="army-enemy-info"></p>
+        <div class="army-section">
+          <h3 id="army-hero-head" class="dialog-section-title">Kahraman</h3>
+          <div id="army-hero-bar-wrap" class="quest-progress-wrap" hidden>
+            <div class="quest-progress-bar">
+              <div id="army-hero-fill" class="quest-progress-fill"></div>
+            </div>
+            <span id="army-hero-xp" class="quest-progress-text">0/30</span>
+          </div>
+          <p id="army-hero-text" class="dialog-text"></p>
+        </div>
+        <div class="army-section">
+          <button type="button" id="foreman-toggle" class="dialog-btn dialog-btn-secondary army-foreman-btn" aria-pressed="false">Ustabaşı: kapalı</button>
+          <p id="army-foreman-text" class="dialog-text"></p>
+        </div>
+        <div class="dialog-actions">
+          <button type="button" id="army-close-btn" class="dialog-btn dialog-btn-secondary">Kapat</button>
+        </div>
+      </div>
+    </dialog>
+    <dialog id="merchant-dialog" class="game-dialog" aria-labelledby="merchant-title">
+      <div class="dialog-body">
+        <h2 id="merchant-title" class="dialog-title">Gezgin tüccar</h2>
+        <p class="dialog-text">Rastgele bir nadir taş satıyor. Her taş kazancını kalıcı olarak +%1 artırır.</p>
+        <div class="dialog-actions">
+          <button type="button" id="merchant-no" class="dialog-btn dialog-btn-secondary">Vazgeç</button>
+          <button type="button" id="merchant-buy" class="dialog-btn dialog-btn-primary">Al · 0</button>
+        </div>
+      </div>
+    </dialog>
+    <dialog id="stats-dialog" class="game-dialog" aria-labelledby="stats-title">
+      <div class="dialog-body">
+        <h2 id="stats-title" class="dialog-title">İstatistikler</h2>
+        <div class="stats-list">
+          <div class="stats-row"><span class="stats-label">Oyun süresi</span><span id="stat-time" class="stats-value">0 sn</span></div>
+          <div class="stats-row"><span class="stats-label">Toplam altın</span><span id="stat-gold" class="stats-value">0</span></div>
+          <div class="stats-row"><span class="stats-label">Kazanılan zafer</span><span id="stat-places" class="stats-value">0</span></div>
+          <div class="stats-row"><span class="stats-label">Alınan kat</span><span id="stat-floors" class="stats-value">0</span></div>
+          <div class="stats-row"><span class="stats-label">Püskürtülen baskın</span><span id="stat-raids" class="stats-value">0</span></div>
+          <div class="stats-row"><span class="stats-label">Açılan sandık</span><span id="stat-chests" class="stats-value">0</span></div>
+          <div class="stats-row"><span class="stats-label">Kahraman vuruşu</span><span id="stat-strikes" class="stats-value">0</span></div>
+          <div class="stats-row"><span class="stats-label">En hızlı kurtarış</span><span id="stat-best" class="stats-value">-</span></div>
+        </div>
+        <h3 class="dialog-section-title">Nadir taşlar</h3>
+        <div class="stones-grid">
+          <div class="stone-item"><span class="stone-gem gem-yakut" aria-hidden="true"></span><span id="stone-0" class="stone-text">Yakut 0/5</span></div>
+          <div class="stone-item"><span class="stone-gem gem-safir" aria-hidden="true"></span><span id="stone-1" class="stone-text">Safir 0/5</span></div>
+          <div class="stone-item"><span class="stone-gem gem-zumrut" aria-hidden="true"></span><span id="stone-2" class="stone-text">Zümrüt 0/5</span></div>
+          <div class="stone-item"><span class="stone-gem gem-ametist" aria-hidden="true"></span><span id="stone-3" class="stone-text">Ametist 0/5</span></div>
+          <div class="stone-item"><span class="stone-gem gem-topaz" aria-hidden="true"></span><span id="stone-4" class="stone-text">Topaz 0/5</span></div>
+          <div class="stone-item"><span class="stone-gem gem-elmas" aria-hidden="true"></span><span id="stone-5" class="stone-text">Elmas 0/5</span></div>
+        </div>
+        <p id="stat-stone-total" class="stats-stone-total">Toplam kazanç +%0</p>
+        <div class="dialog-actions">
+          <button type="button" id="stats-close-btn" class="dialog-btn dialog-btn-secondary">Kapat</button>
         </div>
       </div>
     </dialog>
