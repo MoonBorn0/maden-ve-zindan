@@ -12,8 +12,8 @@
     <link rel="icon" type="image/png" href="./favicon.png" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
     <title>Maden ve Zindan</title>
-    <script type="module" crossorigin src="./assets/index-iP_NIO0T.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-Bwdje9F6.css">
+    <script type="module" crossorigin src="./assets/index-DH6zY5bR.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CBjwOsZ7.css">
   </head>
   <body>
     <div class="app">
@@ -70,7 +70,10 @@
           <div class="panel-row-1">
             <div class="floor-head">
               <h2 id="floor-title" class="floor-title">Kat 1</h2>
-              <span id="idle-badge" class="idle-badge">Boşta: 0</span>
+              <button type="button" id="idle-badge" class="idle-badge" aria-label="Cüceleri dağıt">
+                <span id="idle-text-full" class="idle-text-full">Boşta: 0 · Dağıt</span>
+                <span id="idle-text-short" class="idle-text-short">Dağıt (0)</span>
+              </button>
             </div>
             <span id="floor-status" class="floor-status">+0/sn</span>
           </div>
@@ -117,6 +120,7 @@
           </div>
         </div>
         <div id="panel-upgrades" class="panel-view upgrade-panel is-hidden" aria-hidden="true" inert></div>
+        <div id="panel-koy" class="panel-view town-panel is-hidden" aria-hidden="true" inert></div>
         <div id="panel-runes" class="panel-view rune-panel is-hidden" aria-hidden="true" inert>
           <div class="rune-head">
             <span id="rune-count" class="rune-count">Rün: 0</span>
@@ -175,16 +179,22 @@
           <div class="map-place-notes">
             <p id="map-place-rule" class="map-place-note" hidden></p>
             <p id="map-place-bonus" class="map-place-note map-place-bonus" hidden></p>
+            <p id="map-caravan-line" class="map-caravan-line" hidden></p>
           </div>
           <div class="map-actions">
             <button type="button" id="map-action-btn" class="action-btn map-action-btn" disabled>Buradasın</button>
             <button type="button" id="map-defense-btn" class="action-btn map-action-btn" hidden>Savunma</button>
+          </div>
+          <div id="map-actions-extra" class="map-actions map-actions-extra" hidden>
+            <button type="button" id="map-caravan-btn" class="action-btn map-action-btn" hidden>Kervan yolla</button>
+            <button type="button" id="map-legend-btn" class="action-btn map-action-btn map-legend-btn" hidden>Efsane moduna geç</button>
           </div>
         </div>
       </section>
       <nav class="tab-bar" aria-label="Ana sekmeler">
         <button type="button" id="tab-maden" class="tab-btn" aria-current="page">Maden</button>
         <button type="button" id="tab-guclen" class="tab-btn">Güçlen</button>
+        <button type="button" id="tab-koy" class="tab-btn">Köy</button>
         <button type="button" id="tab-run" class="tab-btn">Rün</button>
         <button type="button" id="tab-harita" class="tab-btn">Harita</button>
       </nav>
@@ -213,6 +223,7 @@
           <button type="button" id="music-toggle" class="dialog-btn dialog-btn-secondary" aria-pressed="true">Müzik: açık</button>
           <button type="button" id="tips-toggle" class="dialog-btn dialog-btn-secondary" aria-pressed="true">İpuçları: açık</button>
           <button type="button" id="stats-btn" class="dialog-btn dialog-btn-secondary">İstatistikler</button>
+          <button type="button" id="story-replay-btn" class="dialog-btn dialog-btn-secondary story-replay-btn">Hikâye</button>
         </div>
         <h3 class="dialog-section-title">Kayıt</h3>
         <p class="dialog-text">Oyun kendiliğinden kaydedilir. Kodu başka bir cihazda ya da adreste devam etmek için kullan.</p>
@@ -284,6 +295,7 @@
           <div id="quest-list" class="quest-list"></div>
         </div>
         <div id="quest-pane-gunluk" class="dialog-pane" hidden>
+          <div id="weekly-banner" class="weekly-banner" hidden></div>
           <p id="daily-locked" class="dialog-text" hidden>3. katı açınca günlük görevler başlar.</p>
           <div id="daily-content" class="daily-content">
             <p id="daily-reclaim-warn" class="dialog-warn" hidden>Geri alma bitince alabilirsin.</p>
@@ -332,6 +344,14 @@
             <button type="button" id="foreman-toggle" class="dialog-btn dialog-btn-secondary army-foreman-btn" aria-pressed="false">Ustabaşı: kapalı</button>
             <p id="army-foreman-text" class="dialog-text"></p>
           </div>
+          <div class="army-section">
+            <h3 class="dialog-section-title">Özel askerler</h3>
+            <p id="squad-locked" class="dialog-text" hidden>İlk zaferden sonra açılır.</p>
+            <div id="squad-content" class="squad-content">
+              <div id="squad-list" class="squad-list"></div>
+              <p class="dialog-text squad-note">Ordunun beşte biri tam bonus verir. Özel asker tek başına %60 güçlüdür.</p>
+            </div>
+          </div>
         </div>
         <div id="army-pane-kahraman" class="dialog-pane" hidden>
           <p id="hero-locked" class="dialog-text" hidden>İlk zaferden sonra kahraman gelir.</p>
@@ -345,6 +365,13 @@
                 <span id="army-hero-xp" class="quest-progress-text">0/30</span>
               </div>
               <p id="army-hero-text" class="dialog-text"></p>
+            </div>
+            <div class="army-section">
+              <div class="skill-head">
+                <h3 id="skill-section-title" class="dialog-section-title">Yetenekler · 0 puan</h3>
+                <button type="button" id="skill-reset-btn" class="skill-reset-btn">Puanları sıfırla</button>
+              </div>
+              <div id="skill-list" class="skill-list"></div>
             </div>
             <div id="item-list" class="item-list"></div>
             <button type="button" id="item-merge-btn" class="dialog-btn dialog-btn-primary item-merge-btn">Birleştir (3 → 1)</button>
@@ -366,7 +393,22 @@
               <button type="button" id="dungeon-enter-btn" class="dialog-btn dialog-btn-primary dungeon-action-btn">Zindana in</button>
             </div>
             <div id="dungeon-run-info" class="dungeon-run-info" hidden>
-              <p class="dungeon-running-text">Ordu iniyor…</p>
+              <p id="dungeon-running-text" class="dungeon-running-text">Ordu iniyor…</p>
+              <div id="dungeon-choice-box" class="dungeon-choice-box" hidden>
+                <button type="button" id="dungeon-choice-hazine" class="dungeon-choice-btn">
+                  <span class="dungeon-choice-title">Hazine odası</span>
+                  <span class="dungeon-choice-sub">altın, biraz can kaybı</span>
+                </button>
+                <button type="button" id="dungeon-choice-dinlen" class="dungeon-choice-btn">
+                  <span class="dungeon-choice-title">Dinlen</span>
+                  <span class="dungeon-choice-sub">can +%25</span>
+                </button>
+                <button type="button" id="dungeon-choice-kestirme" class="dungeon-choice-btn">
+                  <span class="dungeon-choice-title">Kestirme</span>
+                  <span class="dungeon-choice-sub">2 kat in, sonraki zor</span>
+                </button>
+                <p id="dungeon-choice-timer" class="dungeon-choice-timer"></p>
+              </div>
               <button type="button" id="dungeon-strike-btn" class="dialog-btn dialog-btn-primary dungeon-action-btn" hidden>Vuruş!</button>
             </div>
           </div>
@@ -413,6 +455,37 @@
           <button type="button" id="stats-close-btn" class="dialog-btn dialog-btn-secondary">Kapat</button>
         </div>
       </div>
-    </dialog>
+    </dialog>
+    <dialog id="master-dialog" class="game-dialog" aria-labelledby="master-dialog-title">
+      <div class="dialog-body">
+        <h2 id="master-dialog-title" class="dialog-title">Hangi kata?</h2>
+        <div id="master-floor-list" class="master-floor-list"></div>
+        <div class="dialog-actions">
+          <button type="button" id="master-unpost-btn" class="dialog-btn dialog-btn-secondary">Geri çek</button>
+          <button type="button" id="master-close-btn" class="dialog-btn dialog-btn-secondary">Vazgeç</button>
+        </div>
+      </div>
+    </dialog>
+    <dialog id="legend-dialog" class="game-dialog" aria-labelledby="legend-title">
+      <div class="dialog-body">
+        <h2 id="legend-title" class="dialog-title">Efsane 1</h2>
+        <p class="dialog-text legend-text">Her Efsanede düşmanların gücüne %300 eklenir. Kazancın %25, zafer rünlerin %50 artar. Harita baştan başlar; köyün, rünlerin, eşyaların, ustaların ve hayvanların kalır.</p>
+        <div class="dialog-actions">
+          <button type="button" id="legend-no" class="dialog-btn dialog-btn-secondary">Vazgeç</button>
+          <button type="button" id="legend-yes" class="dialog-btn dialog-btn-primary legend-confirm-btn">Başla</button>
+        </div>
+      </div>
+    </dialog>
+    <dialog id="story-dialog" class="game-dialog" aria-labelledby="story-title">
+      <div class="dialog-body">
+        <h2 id="story-title" class="dialog-title"></h2>
+        <canvas id="story-canvas" class="story-canvas" width="160" height="90" aria-hidden="true"></canvas>
+        <p id="story-text" class="story-text"></p>
+        <div class="dialog-actions story-actions">
+          <button type="button" id="story-skip-btn" class="dialog-btn dialog-btn-secondary">Geç</button>
+          <button type="button" id="story-next-btn" class="dialog-btn dialog-btn-primary">Devam</button>
+        </div>
+      </div>
+    </dialog>
   </body>
 </html>
