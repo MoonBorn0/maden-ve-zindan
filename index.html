@@ -12,15 +12,15 @@
     <link rel="icon" type="image/png" href="./favicon.png" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
     <title>Maden ve Zindan</title>
-    <script type="module" crossorigin src="./assets/index-qyH_AUSL.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-zXdLGRqB.css">
+    <script type="module" crossorigin src="./assets/index-oEDaB3JT.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Bwdje9F6.css">
   </head>
   <body>
     <div class="app">
       <header class="top-bar">
         <div class="top-bar-main">
           <div class="gold-left">
-            <img id="coin-icon" class="coin-icon" width="16" height="16" alt="" />
+            <img id="coin-icon" class="coin-icon" width="20" height="20" alt="" />
             <span id="gold-amount" class="gold-amount">0</span>
           </div>
           <span id="gold-rate" class="gold-rate">+0/sn</span>
@@ -55,6 +55,13 @@
         <button type="button" id="event-banner" class="event-banner" hidden></button>
         <button type="button" id="raid-banner" class="raid-banner" hidden></button>
         <div id="raid-reward" class="raid-reward" hidden aria-live="polite"></div>
+        <div id="boss-intro" class="boss-intro" hidden aria-hidden="true">
+          <div class="boss-intro-bar boss-intro-top"></div>
+          <div class="boss-intro-mid">
+            <span id="boss-intro-name" class="boss-intro-name"></span>
+          </div>
+          <div class="boss-intro-bar boss-intro-bot"></div>
+        </div>
         <button type="button" id="strike-btn" class="strike-btn" hidden>Vuruş!</button>
         <div id="tip-bar" class="tip-bar" hidden><span id="tip-text" aria-live="polite"></span><button type="button" id="tip-close" class="tip-close" aria-label="İpuçlarını kapat">×</button></div>
       </main>
@@ -69,7 +76,7 @@
           </div>
           <div class="panel-row-2">
             <div class="role-col">
-              <span class="role-label">Kazıcı</span>
+              <span class="role-label role-kazici">Kazıcı</span>
               <div class="role-controls">
                 <button type="button" id="kazici-dec" class="step-btn" aria-label="Kazıcı çıkar">−</button>
                 <span id="kazici-count" class="role-count">1</span>
@@ -77,7 +84,7 @@
               </div>
             </div>
             <div class="role-col">
-              <span class="role-label">Vagoncu</span>
+              <span class="role-label role-vagoncu">Vagoncu</span>
               <div class="role-controls">
                 <button type="button" id="vagoncu-dec" class="step-btn" aria-label="Vagoncu çıkar">−</button>
                 <span id="vagoncu-count" class="role-count">0</span>
@@ -85,7 +92,7 @@
               </div>
             </div>
             <div class="role-col">
-              <span class="role-label">Asker</span>
+              <span class="role-label role-asker">Asker</span>
               <div class="role-controls">
                 <button type="button" id="asker-dec" class="step-btn" aria-label="Asker çıkar">−</button>
                 <span id="asker-count" class="role-count">0</span>
@@ -184,6 +191,7 @@
     </div>
     <dialog id="summary-dialog" class="game-dialog" aria-labelledby="summary-title">
       <div class="dialog-body">
+        <canvas id="summary-banner" class="summary-banner" width="160" height="64" hidden aria-hidden="true"></canvas>
         <h2 id="summary-title" class="dialog-title">Hoş geldin!</h2>
         <p id="summary-away" class="summary-away"></p>
         <p id="summary-gold" class="summary-gold"></p>
@@ -267,7 +275,39 @@
     <dialog id="quest-dialog" class="game-dialog" aria-labelledby="quest-title">
       <div class="dialog-body">
         <h2 id="quest-title" class="dialog-title">Görevler</h2>
-        <div id="quest-list" class="quest-list"></div>
+        <div class="arm-group dialog-tabs" role="tablist" aria-label="Görev sekmeleri">
+          <button type="button" id="qtab-gorevler" class="arm-seg-btn dialog-tab-btn" role="tab" aria-selected="true" aria-pressed="true">Görevler</button>
+          <button type="button" id="qtab-gunluk" class="arm-seg-btn dialog-tab-btn" role="tab" aria-selected="false" aria-pressed="false">Günlük</button>
+          <button type="button" id="qtab-basarimlar" class="arm-seg-btn dialog-tab-btn" role="tab" aria-selected="false" aria-pressed="false">Rozetler</button>
+        </div>
+        <div id="quest-pane-gorevler" class="dialog-pane">
+          <div id="quest-list" class="quest-list"></div>
+        </div>
+        <div id="quest-pane-gunluk" class="dialog-pane" hidden>
+          <p id="daily-locked" class="dialog-text" hidden>3. katı açınca günlük görevler başlar.</p>
+          <div id="daily-content" class="daily-content">
+            <p id="daily-reclaim-warn" class="dialog-warn" hidden>Geri alma bitince alabilirsin.</p>
+            <div id="daily-gift-row" class="quest-row">
+              <div class="quest-row-main">
+                <span class="quest-track-label">Giriş ödülü</span>
+                <div id="daily-gift-reward" class="quest-row-text">0 altın</div>
+              </div>
+              <button type="button" id="daily-gift-btn" class="quest-claim-btn">Al</button>
+            </div>
+            <div id="daily-task-list" class="quest-list"></div>
+            <div id="daily-bonus-row" class="quest-row">
+              <div class="quest-row-main">
+                <div class="quest-row-text">Üçünü de bitir: +1 rün</div>
+              </div>
+              <button type="button" id="daily-bonus-btn" class="quest-claim-btn">Al</button>
+            </div>
+            <p class="dialog-text daily-note">Gün kaçırırsan bir şey kaybetmezsin.</p>
+          </div>
+        </div>
+        <div id="quest-pane-basarimlar" class="dialog-pane" hidden>
+          <p id="badge-head" class="badge-head">0/30 rozet · kazanç +%0</p>
+          <div id="badge-list" class="badge-list"></div>
+        </div>
         <div class="dialog-actions">
           <button type="button" id="quest-close-btn" class="dialog-btn dialog-btn-secondary">Kapat</button>
         </div>
@@ -276,25 +316,60 @@
     <dialog id="army-dialog" class="game-dialog" aria-labelledby="army-title">
       <div class="dialog-body">
         <h2 id="army-title" class="dialog-title">Ordu</h2>
-        <div class="arm-group" role="group" aria-label="Silah türü">
-          <button type="button" id="arm-balta" class="arm-seg-btn" aria-pressed="true">Balta</button>
-          <button type="button" id="arm-yay" class="arm-seg-btn" aria-pressed="false">Yay</button>
-          <button type="button" id="arm-kalkan" class="arm-seg-btn" aria-pressed="false">Kalkan</button>
+        <div class="arm-group dialog-tabs" role="tablist" aria-label="Ordu sekmeleri">
+          <button type="button" id="atab-ordu" class="arm-seg-btn dialog-tab-btn" role="tab" aria-selected="true" aria-pressed="true">Ordu</button>
+          <button type="button" id="atab-kahraman" class="arm-seg-btn dialog-tab-btn" role="tab" aria-selected="false" aria-pressed="false">Kahraman</button>
+          <button type="button" id="atab-zindan" class="arm-seg-btn dialog-tab-btn" role="tab" aria-selected="false" aria-pressed="false">Zindan</button>
         </div>
-        <p id="army-enemy-info" class="army-enemy-info"></p>
-        <div class="army-section">
-          <h3 id="army-hero-head" class="dialog-section-title">Kahraman</h3>
-          <div id="army-hero-bar-wrap" class="quest-progress-wrap" hidden>
-            <div class="quest-progress-bar">
-              <div id="army-hero-fill" class="quest-progress-fill"></div>
-            </div>
-            <span id="army-hero-xp" class="quest-progress-text">0/30</span>
+        <div id="army-pane-ordu" class="dialog-pane">
+          <div class="arm-group" role="group" aria-label="Silah türü">
+            <button type="button" id="arm-balta" class="arm-seg-btn" aria-pressed="true">Balta</button>
+            <button type="button" id="arm-yay" class="arm-seg-btn" aria-pressed="false">Yay</button>
+            <button type="button" id="arm-kalkan" class="arm-seg-btn" aria-pressed="false">Kalkan</button>
           </div>
-          <p id="army-hero-text" class="dialog-text"></p>
+          <p id="army-enemy-info" class="army-enemy-info"></p>
+          <div class="army-section">
+            <button type="button" id="foreman-toggle" class="dialog-btn dialog-btn-secondary army-foreman-btn" aria-pressed="false">Ustabaşı: kapalı</button>
+            <p id="army-foreman-text" class="dialog-text"></p>
+          </div>
         </div>
-        <div class="army-section">
-          <button type="button" id="foreman-toggle" class="dialog-btn dialog-btn-secondary army-foreman-btn" aria-pressed="false">Ustabaşı: kapalı</button>
-          <p id="army-foreman-text" class="dialog-text"></p>
+        <div id="army-pane-kahraman" class="dialog-pane" hidden>
+          <p id="hero-locked" class="dialog-text" hidden>İlk zaferden sonra kahraman gelir.</p>
+          <div id="hero-content" class="hero-content">
+            <div class="army-section">
+              <h3 id="army-hero-head" class="dialog-section-title">Kahraman</h3>
+              <div id="army-hero-bar-wrap" class="quest-progress-wrap" hidden>
+                <div class="quest-progress-bar">
+                  <div id="army-hero-fill" class="quest-progress-fill"></div>
+                </div>
+                <span id="army-hero-xp" class="quest-progress-text">0/30</span>
+              </div>
+              <p id="army-hero-text" class="dialog-text"></p>
+            </div>
+            <div id="item-list" class="item-list"></div>
+            <button type="button" id="item-merge-btn" class="dialog-btn dialog-btn-primary item-merge-btn">Birleştir (3 → 1)</button>
+          </div>
+          <p class="dialog-text item-note">Eşya; dev canavar, zafer, her 20 baskın ve zindandan düşer.</p>
+        </div>
+        <div id="army-pane-zindan" class="dialog-pane" hidden>
+          <p id="dungeon-locked" class="dialog-text" hidden>5. katı alınca zindan açılır.</p>
+          <div id="dungeon-content" class="dungeon-content">
+            <canvas id="dungeon-canvas" class="dungeon-canvas" width="160" height="72" aria-label="Zindan"></canvas>
+            <div id="dungeon-last" class="army-section dungeon-last" hidden>
+              <p id="dungeon-last-floors" class="dungeon-last-head"></p>
+              <p id="dungeon-last-loot" class="dialog-text"></p>
+            </div>
+            <div id="dungeon-idle-info" class="dungeon-idle-info">
+              <p id="dungeon-best" class="dungeon-best">Rekor: 0. kat</p>
+              <p class="dialog-text">Ordunun gücüyle in, inebildiğin kadar in. Asker kaybetmezsin.</p>
+              <p class="dialog-text dungeon-rune-hint">Her 5 yeni kat 1 rün verir.</p>
+              <button type="button" id="dungeon-enter-btn" class="dialog-btn dialog-btn-primary dungeon-action-btn">Zindana in</button>
+            </div>
+            <div id="dungeon-run-info" class="dungeon-run-info" hidden>
+              <p class="dungeon-running-text">Ordu iniyor…</p>
+              <button type="button" id="dungeon-strike-btn" class="dialog-btn dialog-btn-primary dungeon-action-btn" hidden>Vuruş!</button>
+            </div>
+          </div>
         </div>
         <div class="dialog-actions">
           <button type="button" id="army-close-btn" class="dialog-btn dialog-btn-secondary">Kapat</button>

@@ -60,7 +60,7 @@ async function collect(indexResponse) {
 
 async function stageDeployment(cache, response) {
   const text = await response.clone().text();
-  const previous = await cache.match(INDEX);
+  const previous = await cache.match(INDEX, { ignoreVary: true });
   if (previous && await previous.clone().text() === text) return;
   const deployment = await collect(response);
   const staged = [];
@@ -102,7 +102,7 @@ self.addEventListener("fetch", (event) => {
     const cachePromise = caches.open(CACHE);
     const network = fetch(request).then((response) => ({ response, copy: response.ok ? response.clone() : null }));
     event.respondWith(cachePromise.then(async (cache) => {
-      const cached = await cache.match(INDEX);
+      const cached = await cache.match(INDEX, { ignoreVary: true });
       if (!cached) return network.then(({ response }) => response, () => Response.error());
       return new Promise((resolve) => {
         let settled = false;
@@ -127,7 +127,7 @@ self.addEventListener("fetch", (event) => {
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);
     if (/\/assets\/[^/]+-[\w-]+\.[\w]+(?:\?|$)/.test(url.pathname)) {
-      const cached = await cache.match(request);
+      const cached = await cache.match(request, { ignoreVary: true });
       if (cached) return cached;
       try {
         const response = await fetch(request);
@@ -139,6 +139,6 @@ self.addEventListener("fetch", (event) => {
       const response = await fetch(request);
       if (response.ok) await cache.put(request, response.clone());
       return response;
-    } catch { return (await cache.match(request)) || Response.error(); }
+    } catch { return (await cache.match(request, { ignoreVary: true })) || Response.error(); }
   })());
 });
