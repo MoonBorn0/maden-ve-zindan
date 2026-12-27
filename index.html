@@ -12,8 +12,8 @@
     <link rel="icon" type="image/png" href="./favicon.png" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
     <title>Maden ve Zindan</title>
-    <script type="module" crossorigin src="./assets/index-DFhWdWlE.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DOgn21fN.css">
+    <script type="module" crossorigin src="./assets/index-BJkyX6lf.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Bdb3PGyf.css">
   </head>
   <body>
     <div class="app">
@@ -291,10 +291,11 @@
     <dialog id="quest-dialog" class="game-dialog" aria-labelledby="quest-title">
       <div class="dialog-body">
         <h2 id="quest-title" class="dialog-title">Görevler</h2>
-        <div class="arm-group dialog-tabs" role="tablist" aria-label="Görev sekmeleri">
+        <div class="arm-group dialog-tabs" role="tablist" aria-label="Görev sekmeleri" style="grid-template-columns:repeat(4,minmax(0,1fr));gap:4px">
           <button type="button" id="qtab-gorevler" class="arm-seg-btn dialog-tab-btn" role="tab" aria-selected="true" aria-pressed="true">Görevler</button>
           <button type="button" id="qtab-gunluk" class="arm-seg-btn dialog-tab-btn" role="tab" aria-selected="false" aria-pressed="false">Günlük</button>
           <button type="button" id="qtab-basarimlar" class="arm-seg-btn dialog-tab-btn" role="tab" aria-selected="false" aria-pressed="false">Rozetler</button>
+          <button type="button" id="qtab-sezon" class="arm-seg-btn dialog-tab-btn" role="tab" aria-selected="false" aria-pressed="false">Sezon</button>
         </div>
         <div id="quest-pane-gorevler" class="dialog-pane">
           <div id="quest-list" class="quest-list"></div>
@@ -325,6 +326,7 @@
           <p id="badge-head" class="badge-head">0/30 rozet · kazanç +%0</p>
           <div id="badge-list" class="badge-list"></div>
         </div>
+        <div id="quest-pane-sezon" class="dialog-pane" hidden></div>
         <div class="dialog-actions">
           <button type="button" id="quest-close-btn" class="dialog-btn dialog-btn-secondary">Kapat</button>
         </div>
